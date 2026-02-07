@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Facture {{ sale.id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+    <h2>Facture Vente #{{ sale.id }}</h2>
+    <p>Date: {{ sale.date.strftime("%d/%m/%Y %H:%M") }}</p>
+    <p>Produit: {{ sale.product.name }} {{ sale.product.storage }}</p>
+    <p>Quantité: {{ sale.quantity }}</p>
+    <p>Total: {{ sale.total_price }} FCFA</p>
+    <p>Bénéfice: {{ sale.profit }} FCFA</p>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter produit{% endblock %}
+
+{% block content %}
+
+<h2>Ajouter un produit</h2>
+
+<form method="POST">
+    <input class="form-control mb-2" name="name" placeholder="Nom (ex: iPhone 13 Pro)" required>
+    <input class="form-control mb-2" name="storage" placeholder="Stockage (128GB)">
+    <select class="form-control mb-2" name="condition">
+        <option>Neuf</option>
+        <option>Occasion</option>
+    </select>
+    <input class="form-control mb-2" type="number" step="0.01" name="buy_price" placeholder="Prix d'achat" required>
+    <input class="form-control mb-2" type="number" step="0.01" name="sell_price" placeholder="Prix de vente" required>
+    <input class="form-control mb-2" type="number" name="quantity" placeholder="Quantité" required>
+    <button class="btn btn-primary">Enregistrer</button>
+</form>
+
+{% endblock %}

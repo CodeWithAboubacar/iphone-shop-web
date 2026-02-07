@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Nouvelle vente{% endblock %}
+
+{% block content %}
+
+<h2>Nouvelle vente</h2>
+
+<form method="POST">
+    <select class="form-control mb-2" name="product_id" required>
+        {% for p in products %}
+        <option value="{{ p.id }}">
+            {{ p.name }} {{ p.storage }} — Stock: {{ p.quantity }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <input class="form-control mb-2" type="number" name="quantity" placeholder="Quantité" required>
+
+    <button class="btn btn-primary">Valider la vente</button>
+</form>
+
+{% endblock %}

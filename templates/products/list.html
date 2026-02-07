@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Produits{% endblock %}
+
+{% block content %}
+
+<h2>Liste des produits</h2>
+
+<a href="{{ url_for('products.add_product') }}" class="btn btn-success mb-3">+ Ajouter</a>
+<a href="{{ url_for('products.export_products') }}" class="btn btn-warning mb-3 ms-2">Exporter Excel</a>
+
+
+<table class="table table-bordered">
+    <tr>
+        <th>Nom</th>
+        <th>Stock</th>
+        <th>Achat</th>
+        <th>Vente</th>
+        <th>Actions</th>
+    </tr>
+    {% for p in products %}
+    <tr>
+        <td>{{ p.name }} {{ p.storage }} ({{ p.condition }})</td>
+        <td>{{ p.quantity }}</td>
+        <td>{{ p.buy_price }}</td>
+        <td>{{ p.sell_price }}</td>
+        <td>
+            <a href="{{ url_for('products.delete_product', id=p.id) }}"
+   class="btn btn-danger btn-sm"
+   onclick="return confirm('⚠️ Supprimer ce produit ET tout son historique de ventes ?')">
+   Supprimer
+</a>
+
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

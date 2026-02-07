@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Historique des ventes{% endblock %}
+
+{% block content %}
+
+<h2>Historique des ventes</h2>
+
+<a href="{{ url_for('sales.add_sale') }}" class="btn btn-success mb-3">+ Nouvelle vente</a>
+<a href="{{ url_for('sales.export_sales') }}" class="btn btn-success mb-3">
+    📤 Export Excel
+</a>
+
+
+<table class="table table-bordered">
+    <tr>
+        <th>Date</th>
+        <th>Produit</th>
+        <th>Qté</th>
+        <th>Total</th>
+        <th>Bénéfice</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for s in sales %}
+    <tr>
+        <td>{{ s.date.strftime("%d/%m/%Y %H:%M") }}</td>
+        <td>{{ s.product.name }} {{ s.product.storage }}</td>
+        <td>{{ s.quantity }}</td>
+        <td>{{ s.total_price }}</td>
+        <td>{{ s.profit }}</td>
+        <td>
+            <a href="{{ url_for('sales.generate_invoice', id=s.id) }}" 
+               class="btn btn-info btn-sm">
+               Facture PDF
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

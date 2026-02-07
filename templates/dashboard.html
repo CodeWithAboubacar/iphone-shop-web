@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="row text-center mb-4">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Total ventes</h5>
+            <h3>{{ total_sales }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Chiffre d'affaires</h5>
+            <h3>{{ total_revenue }} FCFA</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Bénéfice</h5>
+            <h3>{{ total_profit }} FCFA</h3>
+        </div>
+    </div>
+</div>
+
+<h4 class="mt-5">Ventes par produit</h4>
+<canvas id="salesChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+var ctx = document.getElementById('salesChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ chart_labels|tojson }},
+        datasets: [{
+            label: 'Quantité vendue',
+            data: {{ chart_data|tojson }},
+            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true, position: 'top' },
+            title: { display: true, text: 'Ventes par produit' }
+        },
+        scales: {
+            y: { beginAtZero: true, precision:0 }
+        }
+    }
+});
+</script>
+
+
+<h4>Produits en stock faible</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Produit</th>
+        <th>Stock</th>
+    </tr>
+    {% for p in low_stock %}
+    <tr>
+        <td>{{ p.name }} {{ p.storage }}</td>
+        <td>{{ p.quantity }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
